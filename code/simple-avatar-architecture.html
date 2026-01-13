@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avatar System Architecture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+        
+        .diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        .section {
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .box {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .box h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .box ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .box li {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+            padding-left: 18px;
+            position: relative;
+        }
+        
+        .box li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+        }
+        
+        .arrow {
+            font-size: 24px;
+            color: #95a5a6;
+            font-weight: bold;
+        }
+        
+        .vertical-arrow {
+            text-align: center;
+            font-size: 24px;
+            color: #95a5a6;
+            margin: -20px 0;
+        }
+        
+        /* Color coding */
+        .user { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .user h3, .user li { color: white; }
+        .user li:before { color: #f0f0f0; }
+        
+        .frontend { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .frontend h3, .frontend li { color: white; }
+        .frontend li:before { color: #f0f0f0; }
+        
+        .backend { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; }
+        .backend h3, .backend li { color: white; }
+        .backend li:before { color: #f0f0f0; }
+        
+        .processing { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; }
+        .processing h3, .processing li { color: white; }
+        .processing li:before { color: #f0f0f0; }
+        
+        .agent { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; }
+        .agent h3, .agent li { color: white; }
+        .agent li:before { color: #f0f0f0; }
+        
+        .avatar { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); color: white; }
+        .avatar h3, .avatar li { color: white; }
+        .avatar li:before { color: #f0f0f0; }
+        
+        .storage { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        
+        .timing {
+            display: inline-block;
+            background: rgba(0,0,0,0.2);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-left: 8px;
+            font-weight: normal;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #856404;
+        }
+        
+        .note strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #533f03;
+        }
+        
+        @media (max-width: 768px) {
+            .flow {
+                flex-direction: column;
+            }
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Complete AI Avatar System Architecture</h1>
+        <p class="subtitle">Agentic Application + Custom Avatar Integration</p>
+        
+        <div class="diagram">
+            <!-- Phase 1: Avatar Upload & Customization -->
+            <div class="section">
+                <div class="section-title">PHASE 1: Avatar Customization (One-Time, 30min - 2hrs)</div>
+                
+                <div class="flow">
+                    <div class="box user">
+                        <h3>👤 Customer</h3>
+                        <ul>
+                            <li>Opens web app</li>
+                            <li>Uploads video/image</li>
+                            <li>2-5 min video</li>
+                            <li>Good lighting</li>
+                            <li>Clear face</li>
+                        </ul>
+                    </div>
+                    
+                    <span class="arrow">→</span>
+                    
+                    <div class="box frontend">
+                        <h3>🌐 Frontend (React)</h3>
+                        <ul>
+                            <li>File upload UI</li>
+                            <li>Drag & drop</li>
+                            <li>Preview video</li>
+                            <li>Validation</li>
+                            <li>Progress bar</li>
+                        </ul>
+                    </div>
+                    
+                    <span class="arrow">→</span>
+                    
+                    <div class="box backend">
+                        <h3>⚙️ Upload API (FastAPI)</h3>
+                        <ul>
+                            <li>Receive file</li>
+                            <li>Save to storage</li>
+                            <li>Queue job</li>
+                            <li>Return job ID</li>
+                            <li>Send notification</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="vertical-arrow">↓</div>
+                
+                <div class="flow">
+                    <div class="box processing">
+                        <h3>🔧 Background Worker (Redis Queue)</h3>
+                        <ul>
+                            <li>Extract frames</li>
+                            <li>Detect face</li>
+                            <li>Extract landmarks</li>
+                            <li>Align faces</li>
+                            <li>Create templates</li>
+                        </ul>
+                    </div>
+                    
+                    <span class="arrow">→</span>
+                    
+                    <div class="box processing">
+                        <h3>🤖 Model Fine-tuning (GPU)</h3>
+                        <ul>
+                            <li>Load base model</li>
+                            <li>Fine-tune on user face</li>
+                            <li>MuseTalk/Wav2Lip/SadTalker</li>
+                            <li>Save custom model</li>
+                            <li>Generate expressions</li>
+                        </ul>
+                    </div>
+                    
+                    <span class="arrow">→</span>
+                    
+                    <div class="box storage">
+                        <h3>💾 Avatar Storage</h3>
+                        <ul>
+                            <li>Custom model weights</li>
+                            <li>Expression templates</li>
+                            <li>Identity features</li>
+                            <li>Reference images</li>
+                            <li>Metadata JSON</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <strong>⏱️ Processing Time:</strong>
+                    30 minutes to 2 hours depending on video length and GPU. Customer gets notification when ready.
+                </div>
+            </div>
+            
+            <!-- Phase 2: Real-Time Interaction -->
+            <div class="section">
+                <div class="section-title">PHASE 2: Real-Time Interaction (Low Latency, < 1 second)</div>
+                
+                <div class="flow">
+                    <div class="box user">
+                        <h3>👤 Customer</h3>
+                        <ul>
+                            <li>Speaks to avatar</li>
+                            <li>Audio captured</li>
+                            <li>WebRTC stream</li>
+                        </ul>
+                    </div>
+                    
+                    <span class="arrow">→</span>
+                    
+                    <div class="box frontend">
+                        <h3>🌐 Browser (React + WebRTC)</h3>
+                        <ul>
+                            <li>Audio capture</li>
+                            <li>Voice detection (VAD)</li>
+                            <li>Send via WebSocket</li>
+                            <li>Cache avatar templates</li>
+                            <li>Render video (Canvas)</li>
+                        </ul>
+                    </div>
+                    
+                    <span class="arrow">→</span>
+                    
+                    <div class="box backend">
+                        <h3>⚙️ WebSocket Server</h3>
+                        <ul>
+                            <li>Receive audio</li>
+                            <li>Load user's avatar</li>
+                            <li>Route to agent</li>
+                            <li>Stream response</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="vertical-arrow">↓</div>
+                
+                <div class="flow">
+                    <div class="box agent">
+                        <h3>🧠 Your Agentic System <span class="timing">200-500ms</span></h3>
+                        <ul>
+                            <li>Speech-to-Text (Whisper)</li>
+                            <li>Multi-Agent Processing</li>
+                            <li>RAG retrieval</li>
+                            <li>LLM response (LLaMA)</li>
+                            <li>MCP server calls</li>
+                            <li>Text-to-Speech (TTS)</li>
+                        </ul>
+                    </div>
+                    
+                    <span class="arrow">→</span>
+                    
+                    <div class="box avatar">
+                        <h3>🎭 Avatar Generator <span class="timing">150-400ms</span></h3>
+                        <ul>
+                            <li>Load custom avatar model</li>
+                            <li>Audio → Lip sync</li>
+                            <li>Generate frames</li>
+                            <li>Apply expressions</li>
+                            <li>Hardware encode</li>
+                        </ul>
+                    </div>
+                    
+                    <span class="arrow">→</span>
+                    
+                    <div class="box frontend">
+                        <h3>🌐 Browser Display</h3>
+                        <ul>
+                            <li>Receive video stream</li>
+                            <li>Play audio</li>
+                            <li>Render avatar talking</li>
+                            <li>Smooth 30fps</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <strong>⚡ Total Latency:</strong>
+                    500ms - 1000ms from user speech to avatar response. Avatar uses customer's customized face!
+                </div>
+            </div>
+            
+            <!-- System Components -->
+            <div class="section">
+                <div class="section-title">SYSTEM COMPONENTS</div>
+                
+                <div class="flow">
+                    <div class="box storage">
+                        <h3>💾 Storage Layer</h3>
+                        <ul>
+                            <li>Redis: Cache + Queue</li>
+                            <li>PostgreSQL: User data</li>
+                            <li>S3/MinIO: Videos & Models</li>
+                            <li>IndexedDB: Browser cache</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box processing">
+                        <h3>🖥️ GPU Infrastructure</h3>
+                        <ul>
+                            <li>NVIDIA Triton Server</li>
+                            <li>Model serving</li>
+                            <li>Auto-scaling</li>
+                            <li>Load balancing</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box backend">
+                        <h3>📊 Monitoring</h3>
+                        <ul>
+                            <li>Prometheus metrics</li>
+                            <li>Grafana dashboards</li>
+                            <li>Error tracking</li>
+                            <li>Performance logs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="note" style="margin-top: 30px; background: #d4edda; border-color: #28a745; color: #155724;">
+            <strong>✅ Key Points:</strong>
+            • Avatar customization happens ONCE per user (background process)<br>
+            • Real-time interaction uses the pre-processed custom avatar<br>
+            • Your existing agentic system (RAG, LLM, MCP) stays unchanged<br>
+            • Avatar generation integrates at the TTS output stage<br>
+            • No Unreal Engine or MetaHuman needed - pure Python/PyTorch solution
+        </div>
+    </div>
+</body>
+</html>
